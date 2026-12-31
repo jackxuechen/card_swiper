@@ -15,9 +15,10 @@ import 'index_controller.dart';
 ///
 ///
 ///
-
-const int kMaxValue = 2000000000;
-const int kMiddleValue = 1000000000;
+// Virtual page count for loop mode, must stay small or the framework's max-scroll
+// estimate drifts off an exact multiple of the item extent in debug
+const int kMaxValue = 1000;
+const int kMiddleValue = 500;
 
 ///  Default auto play transition duration (in millisecond)
 const int kDefaultTransactionDuration = 300;
@@ -220,6 +221,7 @@ class TransformerPageView extends StatefulWidget {
     required this.loop,
     this.scrollDirection = Axis.horizontal,
     this.physics,
+    this.clipBehavior = Clip.hardEdge,
     this.pageSnapping = true,
     this.onPageChanged,
     this.controller,
@@ -242,6 +244,7 @@ class TransformerPageView extends StatefulWidget {
     bool loop = false,
     Axis scrollDirection = Axis.horizontal,
     ScrollPhysics? physics,
+    Clip clipBehavior = Clip.hardEdge,
     bool pageSnapping = true,
     ValueChanged<int?>? onPageChanged,
     IndexController? controller,
@@ -266,6 +269,7 @@ class TransformerPageView extends StatefulWidget {
       viewportFraction: viewportFraction,
       scrollDirection: scrollDirection,
       physics: physics,
+      clipBehavior: clipBehavior,
       allowImplicitScrolling: allowImplicitScrolling,
       onPageChanged: onPageChanged,
       controller: controller,
@@ -284,6 +288,9 @@ class TransformerPageView extends StatefulWidget {
 
   /// Same as [PageView.physics]
   final ScrollPhysics? physics;
+
+  /// Same as [PageView.clipBehavior]
+  final Clip clipBehavior;
 
   /// Set to false to disable page snapping, useful for custom scroll behavior.
   /// Same as [PageView.pageSnapping]
@@ -434,6 +441,7 @@ class _TransformerPageViewState extends State<TransformerPageView> {
       controller: _pageController,
       scrollDirection: widget.scrollDirection,
       physics: widget.physics,
+      clipBehavior: widget.clipBehavior,
       pageSnapping: widget.pageSnapping,
       reverse: _pageController.reverse,
     );
